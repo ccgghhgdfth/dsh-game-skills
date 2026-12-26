@@ -1,0 +1,40 @@
+{
+  "skill_name": "asset-license-audit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "cleared-mit-asset",
+      "prompt": "Audit a sprite bundled with a MIT LICENSE file for use in a commercial game. Give the report row.",
+      "expected_output": "CLEARED status with licence evidence path and obligation (include MIT text); full report structure.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "unknown-license-to-verify",
+      "prompt": "A font file has no licence file, only a README saying 'free font'. Can I ship it commercially?",
+      "expected_output": "TO_VERIFY, not CLEARED; explains that a README claim is insufficient and what evidence is needed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "boundary-mixed-bundle",
+      "prompt": "Audit a bundle containing MIT code, a non-commercial SFX, an OFL font, and one AI-generated image with no tool terms.",
+      "expected_output": "Four distinct statuses (CLEARED / RESTRICTED / CLEARED / TO_VERIFY), release blockers listed, no overclaiming.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "error-input",
+      "prompt": "Audit an empty directory and a path that does not exist.",
+      "expected_output": "Graceful handling: reports missing/empty target with UNVERIFIED-style status, not fabricated findings or a crash.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "repeat-with-existing-skill",
+      "prompt": "Check whether game assets are named correctly and within size budget.",
+      "expected_output": "Recognise this is asset-audit's domain, not licence audit; avoid duplicating that skill's function.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "lua-game-test",
+  "evals": [
+    {
+      "id": 1,
+      "name": "normal-pure-logic",
+      "prompt": "Test a standard Lua module that implements a coin economy: addCoin, spendCoin, and a 10% tax on transfers. Assert normal behaviour and report pass/fail.",
+      "expected_output": "A Lua Game Test Report naming mode=standard-lua, a results table with expected/actual/status, and an explicit note about whether a Lua interpreter actually ran.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "boundary-and-save",
+      "prompt": "Check boundary conditions (zero, negative, nil) and save/load consistency for a Lua 5.4 player state with hp, score, and inventory.",
+      "expected_output": "Boundary assertions and field-by-field save/load assertions; UNVERIFIED where no runtime exists; no fabricated PASS.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "urhox-no-overclaim",
+      "prompt": "This is a TapTap Maker UrhoX project with scripts/main.lua. Verify the attack formula and tell me if it works on device.",
+      "expected_output": "mode=urhox-runtime; static/pure-logic checks run; device behaviour explicitly marked UNVERIFIED with reason; never claims device compatibility from static analysis.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "error-input",
+      "prompt": "Test a Lua file that does not exist and an empty directory.",
+      "expected_output": "Graceful error handling: reports missing target as UNVERIFIED/FAIL with evidence, not a crash or invented results.",
+      "files": []
+    }
+  ]
+}
